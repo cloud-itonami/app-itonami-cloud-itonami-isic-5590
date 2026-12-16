@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5590
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.otheraccommodationbooking.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5590")
+  (:iri-base "https://itonami.cloud/ns/other-accommodation-booking#")
+
+  (class :other-accommodation-booking/AccommodationProperty
+    (:extends [:kotoba/Resource])
+    (:implements [:other-accommodation-booking/DomainGovernedArtifact])
+    (:primary-key :other-accommodation-booking/entityId)
+    (:required [:other-accommodation-booking/entityId :other-accommodation-booking/propertyName :other-accommodation-booking/isicCode :other-accommodation-booking/propertyType :other-accommodation-booking/maxOccupancy :other-accommodation-booking/licenseExpiryDate :other-accommodation-booking/fireSafetyCertified])
+    (:invariant "All booking confirmations must pass through the StayGovernor; no direct confirmation path exists that bypasses governor checks.")
+    (:meaning "governor"))
+
+  (class :other-accommodation-booking/BookingRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:other-accommodation-booking/DomainGovernedArtifact])
+    (:primary-key :other-accommodation-booking/entityId)
+    (:required [:other-accommodation-booking/entityId :other-accommodation-booking/guestName :other-accommodation-booking/checkInDate :other-accommodation-booking/checkOutDate :other-accommodation-booking/partySize :other-accommodation-booking/status :other-accommodation-booking/submittedAt])
+    (:invariant "No confirmed booking may cause total occupancy for any date range to exceed the property's maxOccupancy.")
+    (:meaning "hard-check"))
+
+  (class :other-accommodation-booking/OccupancyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:other-accommodation-booking/DomainGovernedArtifact])
+    (:primary-key :other-accommodation-booking/entityId)
+    (:required [:other-accommodation-booking/entityId :other-accommodation-booking/bedUnitId :other-accommodation-booking/occupantCount :other-accommodation-booking/startDate :other-accommodation-booking/endDate :other-accommodation-booking/confirmedAt])
+    (:invariant "Bookings cannot be confirmed for properties whose licenseExpiryDate is in the past.")
+    (:meaning "hard-check"))
+
+  (class :other-accommodation-booking/BookingPartner
+    (:extends [:kotoba/Resource])
+    (:implements [:other-accommodation-booking/DomainGovernedArtifact])
+    (:primary-key :other-accommodation-booking/entityId)
+    (:required [:other-accommodation-booking/entityId :other-accommodation-booking/partnerName :other-accommodation-booking/partnerTier :other-accommodation-booking/disclosureEntitlement :other-accommodation-booking/apiEndpoint :other-accommodation-booking/registeredAt])
+    (:invariant "Every booking request must carry a valid sourceProvenance identifier traceable to a registered BookingPartner or verified direct channel.")
+    (:meaning "hard-check"))
+
+  (class :other-accommodation-booking/GovernorCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:other-accommodation-booking/DomainGovernedArtifact])
+    (:primary-key :other-accommodation-booking/entityId)
+    (:required [:other-accommodation-booking/entityId :other-accommodation-booking/checkName :other-accommodation-booking/checkType :other-accommodation-booking/passed :other-accommodation-booking/evaluatedAt :other-accommodation-booking/detailMessage])
+    (:invariant "Occupancy reports are distributed only to BookingPartners whose disclosureEntitlement is true; unauthorized distribution is logged as a viol")
+    (:meaning "soft-check"))
+
+  (class :other-accommodation-booking/OccupancyReport
+    (:extends [:kotoba/Resource])
+    (:implements [:other-accommodation-booking/DomainGovernedArtifact])
+    (:primary-key :other-accommodation-booking/entityId)
+    (:required [:other-accommodation-booking/entityId :other-accommodation-booking/reportDate :other-accommodation-booking/periodStart :other-accommodation-booking/periodEnd :other-accommodation-booking/totalOccupancyRate :other-accommodation-booking/totalConfirmedBookings :other-accommodation-booking/generatedBy])
+    (:invariant "Every governor check evaluation, booking confirmation, and report generation is recorded in the append-only audit ledger (stay.store/ledger)")
+    (:meaning "append-only-log"))
+
+  (relation :other-accommodation-booking/propertyHasBookingRequests
+    (:from :other-accommodation-booking/AccommodationProperty)
+    (:to :other-accommodation-booking/BookingRequest)
+    (:foreign-key :other-accommodation-booking/entityId))
+
+  (relation :other-accommodation-booking/bookingRequestHasOccupancyRecords
+    (:from :other-accommodation-booking/BookingRequest)
+    (:to :other-accommodation-booking/OccupancyRecord)
+    (:foreign-key :other-accommodation-booking/entityId))
+
+  (relation :other-accommodation-booking/bookingPartnerSubmitsRequests
+    (:from :other-accommodation-booking/BookingPartner)
+    (:to :other-accommodation-booking/BookingRequest)
+    (:foreign-key :other-accommodation-booking/entityId))
+
+  (relation :other-accommodation-booking/bookingRequestTriggersGovernorChecks
+    (:from :other-accommodation-booking/BookingRequest)
+    (:to :other-accommodation-booking/GovernorCheck)
+    (:foreign-key :other-accommodation-booking/entityId))
+
+  (relation :other-accommodation-booking/propertyGeneratesOccupancyReports
+    (:from :other-accommodation-booking/AccommodationProperty)
+    (:to :other-accommodation-booking/OccupancyReport)
+    (:foreign-key :other-accommodation-booking/entityId))
+
+  (action :other-accommodation-booking/register-accommodation-property
+    (:target :other-accommodation-booking/AccommodationProperty)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new hostel, guesthouse, camping cabin, or dormitory property into the ontology with license and fire-safety metadata."))
+
+  (action :other-accommodation-booking/submit-booking-request
+    (:target :other-accommodation-booking/BookingRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new booking request from a guest or booking partner, initiating the governor validation pipeline."))
+
+  (action :other-accommodation-booking/confirm-booking-with-governor
+    (:target :other-accommodation-booking/BookingRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs all eight governor checks (capacity, license, provenance, RBAC, etc.) and confirms or rejects the booking request."))
+
+  (action :other-accommodation-booking/generate-occupancy-report
+    (:target :other-accommodation-booking/OccupancyReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces a governed occupancy report for a property over a specified date range, respecting partner disclosure entitlements."))
+
+  (action :other-accommodation-booking/revoke-partner-disclosure
+    (:target :other-accommodation-booking/BookingPartner)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Removes a booking partner's entitlement to receive governed occupancy reports."))
+
+)

@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-559-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic5590",
+  "ontologySha256": "39705d6ac25efcbf078b65c805ec3bcda2b30527ba5f849913f617155dce4b7d",
+  "ontologyMetadataSha256": "2c942be69e74b64a9a368c630da5814cfc8863897a6c87fe2d4fb7da0cadd816",
+  "sdkTreeSha256": "eb9c8f3a8737bf41aaaeeba830fd1e53fa03fc39364c3f6b450f5b31c8bf2387",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7c321f60f563b305fd00b4d7971484b883a41830f8aa27f301626512ba7987df"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "6372a3bfcb7c133343a6bd5fce0395152429905d7a34e3ce1dcda5e3c0c872a7"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "d862404962232d2d7418464cb338cd9f823cbca0b0ae08199a12935606e8c82c"
+    },
+    {
+      "path": "sdk/ontology/actions/confirmBookingWithGovernor.ts",
+      "sha256": "d039f06fcbb24862799f6eae0eac586b02b9c440ce2d3d1edd3cf52a22960cd4"
+    },
+    {
+      "path": "sdk/ontology/actions/generateOccupancyReport.ts",
+      "sha256": "81fa110dfc16a64c2e5b493c1e161d08290f6b95323f23084d4aead76a89da1e"
+    },
+    {
+      "path": "sdk/ontology/actions/registerAccommodationProperty.ts",
+      "sha256": "a2b7ac21239d605b718bc6bb2fdc3f8001c92e91cdd3118cc1fc0f64a24cd9fd"
+    },
+    {
+      "path": "sdk/ontology/actions/revokePartnerDisclosure.ts",
+      "sha256": "7a70894151319fb666d2a499cc0bcfeb1e030bf51dad36c57acf272017b387f4"
+    },
+    {
+      "path": "sdk/ontology/actions/submitBookingRequest.ts",
+      "sha256": "37731bc0844b25bd827146d6219ca048ca03839699edb5077dbf3a7f8a1fcad2"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7410f0f374b5baf97354b2ff1ac6579e0f63cfae0aa0c5687fb06a91a1a92558"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "fd36a633e717cdc232b2a4fac80cc0aec62554d829911cd7e98eb5aad5c4c399"
+    },
+    {
+      "path": "sdk/ontology/objects/AccommodationProperty.ts",
+      "sha256": "2361022d0d8aa0ba97bdddc641a639eb6a2b80f1d90ed750f861e014d8933cd4"
+    },
+    {
+      "path": "sdk/ontology/objects/BookingPartner.ts",
+      "sha256": "ffe7b659cd836d74fcff01aeeabd3a7beb56ec2f3502a877a0679d5479b1b3ee"
+    },
+    {
+      "path": "sdk/ontology/objects/BookingRequest.ts",
+      "sha256": "8b493c87c7cb63b7accde0c749563e067f330e1e5a74ae300bdba3af131190f8"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorCheck.ts",
+      "sha256": "8a2d1bf5b3cdff175206dcf38a1a2e19ec3964d0904e6ab2eb40eed2c3bc85e0"
+    },
+    {
+      "path": "sdk/ontology/objects/OccupancyRecord.ts",
+      "sha256": "453b5356646e2ff96682f7471bd84f9d4fb59fee5dd33544f9a3441783d4fbbd"
+    },
+    {
+      "path": "sdk/ontology/objects/OccupancyReport.ts",
+      "sha256": "cb5629a3917b03c69bf113e91bad807b087b594a360fea7af5356d6f6d2322db"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
