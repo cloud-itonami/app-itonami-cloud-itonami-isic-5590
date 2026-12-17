@@ -1,22 +1,16 @@
-export {
-  confirmBookingWithGovernor,
-  generateOccupancyReport,
-  registerAccommodationProperty,
-  revokePartnerDisclosure,
-  submitBookingRequest,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AccommodationProperty,
-  BookingPartner,
-  BookingRequest,
-  GovernorCheck,
-  OccupancyRecord,
-  OccupancyReport,
+  RepositoryAnchor,
+  Isic5590ConceptNode,
+  Isic5590CrosswalkEdge,
+  Isic5590Receipt,
+  Isic5590SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
